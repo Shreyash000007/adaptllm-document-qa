@@ -1,0 +1,59 @@
+{
+  "evidence_source": "Completed Google Colab experiment full_002; summarized from observed reports. Raw records are retained in the private backup.",
+  "source_documents": 499,
+  "document_split": {"train": 349, "validation": 75, "test": 75},
+  "prepared_training_examples": 4751,
+  "optimizer_steps_completed": 150,
+  "selected_checkpoint_step": 50,
+  "selection_split": "validation",
+  "checkpoint_selection_cases": 24,
+  "selection_task_accuracy_pct": 75.0,
+  "reported_training_epoch": 0.25252525252525254,
+  "stopped_early": true,
+  "gpu": "Tesla T4",
+  "peak_allocated_gib": 11.234313011169434,
+  "training_wall_seconds": 3284.6130718599998,
+  "validation": {
+    "fixed_context": {"n": 420, "base_task_correct_pct": 55.71, "adapter_task_correct_pct": 86.9, "adapter_schema_valid_pct": 99.76},
+    "retrieved_context": {"n": 305, "base_task_correct_pct": 60.33, "adapter_task_correct_pct": 83.28, "adapter_schema_valid_pct": 100.0}
+  },
+  "test": {
+    "fixed_context": {"n": 420, "base_task_correct_pct": 52.86, "adapter_task_correct_pct": 88.57, "base_schema_valid_pct": 96.19, "adapter_schema_valid_pct": 100.0, "adapter_unsupported_answer_pct": 3.33, "adapter_false_answer_when_nonanswer_required_pct": 10.48},
+    "retrieved_context": {"n": 305, "base_task_correct_pct": 60.33, "adapter_task_correct_pct": 86.89, "base_schema_valid_pct": 91.8, "adapter_schema_valid_pct": 100.0, "adapter_unsupported_answer_pct": 0.0, "adapter_false_answer_when_nonanswer_required_pct": 4.92},
+    "deterministic_lookup": {"n": 305, "task_correct_pct": 100.0, "schema_valid_pct": 100.0},
+    "adapter_fixed_context_by_category": {
+      "ambiguous_title": {"n": 15, "task_correct_pct": 0.0},
+      "counterfactual": {"n": 25, "task_correct_pct": 100.0},
+      "empty_context": {"n": 25, "task_correct_pct": 100.0},
+      "exact_id": {"n": 75, "task_correct_pct": 100.0},
+      "exact_title": {"n": 75, "task_correct_pct": 100.0},
+      "missing_field": {"n": 25, "task_correct_pct": 32.0},
+      "natural_paraphrase": {"n": 75, "task_correct_pct": 100.0},
+      "partial_title": {"n": 15, "task_correct_pct": 0.0},
+      "typo_title": {"n": 15, "task_correct_pct": 100.0},
+      "unknown_id": {"n": 25, "task_correct_pct": 100.0},
+      "unsupported": {"n": 25, "task_correct_pct": 100.0},
+      "wrong_context": {"n": 25, "task_correct_pct": 96.0}
+    },
+    "adapter_retrieved_context_by_category": {
+      "exact_id": {"n": 75, "task_correct_pct": 100.0},
+      "exact_title": {"n": 75, "task_correct_pct": 100.0},
+      "natural_paraphrase": {"n": 75, "task_correct_pct": 100.0},
+      "partial_title": {"n": 15, "task_correct_pct": 0.0},
+      "typo_title": {"n": 15, "task_correct_pct": 100.0},
+      "unknown_id": {"n": 25, "task_correct_pct": 100.0},
+      "unsupported": {"n": 25, "task_correct_pct": 0.0}
+    }
+  },
+  "adapter_reload_check_passed": true,
+  "fresh_process_saved_files_cpu_lookup_passed": true,
+  "fresh_process_saved_files_gpu_inference_passed": true,
+  "limitations": [
+    "Generated questions from one corpus; no general production accuracy claim.",
+    "Historical test documents had previously been inspected.",
+    "The 305 retrieved-context cases are a subset of the 420-case suite.",
+    "Base and adapter share quantized base weights; adapters are disabled/enabled for comparison.",
+    "Batched quality measurements do not establish individual request latency.",
+    "Single run; no statistical significance claim."
+  ]
+}

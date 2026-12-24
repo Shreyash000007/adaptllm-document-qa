@@ -1,0 +1,36 @@
+{
+  "validation_scope": "Local CPU only; not GPU training or model quality",
+  "python": "3.13.1 (tags/v3.13.1:0671451, Dec  3 2024, 19:06:28) [MSC v.1942 64 bit (AMD64)]",
+  "unit_tests": 32,
+  "source_documents": 499,
+  "split_documents": {
+    "train": 349,
+    "validation": 75,
+    "test": 75
+  },
+  "generated_cases": {
+    "train": 4751,
+    "validation": 420,
+    "test": 420
+  },
+  "reference_label_checks": 5591,
+  "all_reference_labels_consistent": true,
+  "notebook_code_cells": 14,
+  "gpu_training_executed": false,
+  "model_quality_improvement_measured": false,
+  "real_qwen_tokenizer_mask_checks": {
+    "train": 4751,
+    "validation": 420,
+    "test": 420
+  },
+  "tokenizer_class": "Qwen2TokenizerFast",
+  "local_package_versions": {
+    "torch": "2.7.0",
+    "transformers": "4.55.4",
+    "peft": "0.15.2",
+    "accelerate": "1.6.0"
+  },
+  "pinned_colab_stack_gpu_execution": "Not executed locally; local test stack versions are listed separately",
+  "embedded_sources_match_standalone": true,
+  "batched_evaluation_tests": "Left padding, EOS lengths, mode restoration, identical paired prompts, resumption, and no fabricated individual latency"
+}
