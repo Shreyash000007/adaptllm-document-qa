@@ -1,0 +1,14 @@
+{
+  "test_retrieved": {"n":305,"original_correct":265,"optimized_correct":265,"optimized_schema_valid":305,"optimized_correct_and_supported":265},
+  "generation_benchmark": {
+    "gpu":"Tesla T4","questions":35,"repeats":3,"requests_per_model":105,"batch_size":1,
+    "columns":["median_seconds","p95_seconds","correct_requests"],
+    "base_nf4":[4.45276753,5.117105347,39],
+    "adapter_nf4":[5.207153808,6.016747347,75],
+    "merged_nf4":[4.17991816,4.935579518,39],
+    "merged_fp16":[1.646842598,2.282704776,60],
+    "attached_fp16":[3.108691466,3.890160294,60],
+    "optimized_nf4":[4.678345058,5.476625308,75],
+    "optimized_changed_outputs_vs_adapter_nf4":0
+  }
+}

@@ -47,3 +47,10 @@ Archive: `AdaptLLM_COMPLETE_BACKUP_ALL.zip`
 The base weights and adapter remain separate. Both are included and work together; a merged model was not required.
 
 After extracting the archive, run `run_saved_model.py --backup "PATH_TO/AdaptLLM_COMPLETE_BACKUP" --question "YOUR QUESTION" --lookup-only` for CPU metadata lookup. Omit `--lookup-only` for adapter inference on CUDA with the pinned dependencies. Complete machine-readable evidence is in `RESULTS.json` and `experiments/full_002/` inside the backup.
+## NF4 inference
+
+The baseline and optimized NF4 adapter each scored 265/305 on the generated retrieved-context test. The optimized run used batches of eight, with a smaller last batch. All 305 outputs satisfied the JSON schema and all 265 correct answers passed evidence scoring. Equal totals alone do not prove identical predictions on this full set.
+
+For generation timing, select 35 balanced eligible test questions with balanced_subset. Shuffle indices with Python Random(3407 + repetition) for three passes. Reuse the retrieved prompts, greedy decoding, thinking off, one beam, KV cache, limit 96 new tokens, batch size one. Exclude warm-ups at indices 0, 3 and 6. Synchronize CUDA before and after generate. Exclude retrieval, tokenization, decoding and scoring. Report median and nearest-rank p95 over 105 requests per configuration on a Tesla T4.
+
+Base and adapter ran in alternating order. Other configurations replayed the adapter sequence in separate runs, so GPU conditions could vary. All 105 optimized decoded responses matched the original adapter after whitespace trimming. The 35-question subset has a different category mix from the 305-query evaluation. Latencies describe this benchmark only.

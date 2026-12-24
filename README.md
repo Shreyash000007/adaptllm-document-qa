@@ -83,6 +83,10 @@ python run_saved_model.py --backup "/path/to/AdaptLLM_COMPLETE_BACKUP" --questio
 
 Remove `--lookup-only` to run adapter inference on CUDA with the pinned dependencies.
 
+Add `--optimized` for the fixed NF4 adapter. The inference wrapper binds the 196 active projections once and uses PyTorch addmm for the LoRA update. It preserves the quantized weights. Reload the original adapter for training or adapter switching.
+
+On a Colab Tesla T4, median generation time fell **10.16%** from 5.207 s to 4.678 s. The optimized model retained **265/305 correct (86.89%)** on the separate retrieved-context evaluation. See [benchmark protocol](docs/EVALUATION.md#nf4-inference) and [aggregate results](results/inference.json).
+
 ## Files
 
 | File | Purpose |

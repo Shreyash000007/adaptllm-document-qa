@@ -10,6 +10,7 @@ def main():
     parser.add_argument('--backup', type=Path, required=True)
     parser.add_argument('--question', required=True)
     parser.add_argument('--lookup-only', action='store_true')
+    parser.add_argument('--optimized', action='store_true', help='Use fixed NF4 LoRA inference')
     args = parser.parse_args()
     root = args.backup.resolve()
     sys.path.insert(0, str(root / 'code'))
@@ -30,6 +31,9 @@ def main():
         config = dict(metadata['settings'])
         config['model_id'] = str(root / 'models' / 'Qwen3-1.7B')
         runtime = load_runtime(config, adapter_path=run / 'adapter')
+        if args.optimized:
+            from optimized_nf4 import optimize_nf4
+            runtime.model = optimize_nf4(runtime.model)
         generated = runtime.generate(args.question, [records[i] for i in found['ids']])
         response['adapter_raw'] = generated['raw']
         response['adapter_parsed'] = parse_output(generated['raw'])
